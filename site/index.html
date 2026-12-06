@@ -3,6 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#f2f4f7">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>A股板块雷达</title><style>
 *{box-sizing:border-box;-webkit-text-size-adjust:100%}
 :root{
@@ -232,7 +234,7 @@ window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(funct
 draw(cur);
 })();
 </script></div>
-<div class="card"><div class="foot">由脚本自动生成 · 2026-12-07 00:17 ·
+<div class="card"><div class="foot">由脚本自动生成 · 2026-12-07 00:25 ·
 数据：腾讯行情 / 天天基金 · 仅供参考，不构成投资建议</div></div>
 </div><div class="toast" id="toast"></div><script>
 (function(){
@@ -276,7 +278,7 @@ draw(cur);
         var m=html.match(/最新交易日\s*(\d{4}-\d{2}-\d{2})/);
         var nd=m?m[1]:'';
         if(nd && nd!==curDate()){ say('发现新数据 '+nd+'，正在刷新…');
-          setTimeout(function(){location.reload();},600); return; }
+          setTimeout(function(){location.replace(location.pathname+'?t='+Date.now());},600); return; }
         if(manual) say('已是最新数据（'+ (nd||'—') +'）');
       })
       .catch(function(){ if(manual) say('刷新失败，请检查网络'); })
