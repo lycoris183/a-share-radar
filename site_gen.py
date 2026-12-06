@@ -151,7 +151,7 @@ JS = """
         var m=html.match(/最新交易日\\s*(\\d{4}-\\d{2}-\\d{2})/);
         var nd=m?m[1]:'';
         if(nd && nd!==curDate()){ say('发现新数据 '+nd+'，正在刷新…');
-          setTimeout(function(){location.reload();},600); return; }
+          setTimeout(function(){location.replace(location.pathname+'?t='+Date.now());},600); return; }
         if(manual) say('已是最新数据（'+ (nd||'—') +'）');
       })
       .catch(function(){ if(manual) say('刷新失败，请检查网络'); })
@@ -236,6 +236,8 @@ def page(title, body, generated, refresh=True):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#f2f4f7">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>{title}</title><style>{CSS}{FUND_CSS}</style></head>
 <body><div class="wrap">
 <div class="bar"><h1>{title}</h1>{btn}
