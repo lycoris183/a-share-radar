@@ -81,6 +81,25 @@ border-radius:4px;font-size:12.5px;color:var(--notefg);margin-bottom:10px}
 color:#fff;padding:9px 14px;border-radius:20px;font-size:13px;opacity:0;
 transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.gtitle{font-weight:800;font-style:italic;color:#e3b341;letter-spacing:.5px}
+.ghead{display:flex;align-items:center;gap:10px}
+.bricks{display:flex;flex-direction:column;gap:2px;margin-left:auto;align-items:center}
+.bricks span{display:flex;gap:2px}
+.bricks i{display:block;height:7px;border-radius:2px;
+background:linear-gradient(180deg,#ffe28a,#d7a22a);box-shadow:0 1px 0 #0004}
+.gstat{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:4px 0 4px}
+.gstat b{color:#e3b341;font-size:15px;margin-left:3px}
+.gwrap{position:relative}
+#gchart{width:100%;height:210px;display:block}
+.gtip{position:absolute;pointer-events:none;background:#000d;color:#fff;font-size:11.5px;
+padding:3px 7px;border-radius:5px;white-space:nowrap;display:none;z-index:3}
+.gtabs{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.gtabs button{background:var(--thead);color:var(--fg);border:0;border-radius:14px;
+padding:5px 12px;font-size:12.5px;cursor:pointer}
+.gtabs button.on{background:#e3b341;color:#151515;font-weight:700}
+.gtext{font-size:13px;line-height:1.65;color:var(--muted);margin-top:10px;
+border-top:1px solid #ffffff14;padding-top:9px}
+.gtext b{color:#e3b341}
 @media (max-width:600px){
   .wrap{padding:0 8px 8px}
   .card{padding:10px;border-radius:8px;margin:9px 0}
@@ -694,6 +713,121 @@ def report_block(rep, day):
 </div>"""
 
 
+GOLD = os.path.join(DATA, "gold.json")
+
+GOLD_JS = r"""
+(function(){
+var G=PAYLOAD;
+var S=(G&&G.s)||[], svg=document.getElementById('gchart'), tip=document.getElementById('gtip');
+if(!S.length||!svg) return;
+var H=210, PL=46, PR=10, PT=12, PB=22, geo=null, cur=21, W=720;
+function draw(n){
+  var m=Math.min(n,S.length), arr=S.slice(S.length-m);
+  if(arr.length<2) return;
+  W=svg.clientWidth||720;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  var vals=arr.map(function(p){return p[1];});
+  var hi=Math.max.apply(null,vals), lo=Math.min.apply(null,vals), sp=(hi-lo)||1;
+  var y0=hi+sp*0.12, y1=lo-sp*0.12, x0=PL, x1=W-PR, ya=PT, yb=H-PB;
+  function X(i){return x0+(x1-x0)*(arr.length>1?i/(arr.length-1):0);}
+  function Y(v){return yb-(v-y1)/(y0-y1)*(yb-ya);}
+  var pts=arr.map(function(p,i){return [X(i),Y(p[1])];});
+  var d=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' ');
+  var area=d+' L'+x1.toFixed(1)+' '+yb+' L'+x0.toFixed(1)+' '+yb+' Z';
+  var g='';
+  for(var k=0;k<=2;k++){
+    var v=y1+(y0-y1)*k/2, y=Y(v);
+    g+='<line x1="'+x0+'" y1="'+y.toFixed(1)+'" x2="'+x1+'" y2="'+y.toFixed(1)+'" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 3"/>';
+    g+='<text x="'+(x0-7)+'" y="'+(y+3.5).toFixed(1)+'" font-size="10" fill="currentColor" fill-opacity=".6" text-anchor="end">'+v.toFixed(0)+'</text>';
+  }
+  g+='<text x="'+x0+'" y="'+(yb+16)+'" font-size="10" fill="currentColor" fill-opacity=".6">'+arr[0][0]+'</text>';
+  g+='<text x="'+x1+'" y="'+(yb+16)+'" font-size="10" fill="currentColor" fill-opacity=".6" text-anchor="end">'+arr[arr.length-1][0]+'</text>';
+  var hiI=vals.indexOf(hi), loI=vals.indexOf(lo), lp=pts[pts.length-1];
+  g+='<circle cx="'+X(hiI).toFixed(1)+'" cy="'+Y(hi).toFixed(1)+'" r="2.6" fill="#e3b341"/>';
+  g+='<circle cx="'+X(loI).toFixed(1)+'" cy="'+Y(lo).toFixed(1)+'" r="2.6" fill="#8a94a6"/>';
+  g+='<circle cx="'+lp[0].toFixed(1)+'" cy="'+lp[1].toFixed(1)+'" r="3.6" fill="#e3b341"/>';
+  svg.innerHTML='<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">'
+   +'<stop offset="0%" stop-color="#e3b341" stop-opacity=".38"/>'
+   +'<stop offset="100%" stop-color="#e3b341" stop-opacity="0"/></linearGradient></defs>'
+   +g+'<path d="'+area+'" fill="url(#gf)"/>'
+   +'<path d="'+d+'" fill="none" stroke="#e3b341" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  geo={arr:arr};
+  document.getElementById('ghi').textContent=hi.toFixed(2);
+  document.getElementById('glo').textContent=lo.toFixed(2);
+  var c=(arr[arr.length-1][1]/arr[0][1]-1)*100, e=document.getElementById('gchg');
+  e.textContent=(c>=0?'+':'')+c.toFixed(1)+'%';
+  e.style.color=c>=0?'#e05b5b':'#37a86a';
+}
+svg.addEventListener('mousemove',function(ev){
+  if(!geo) return;
+  var r=svg.getBoundingClientRect();
+  var vx=(ev.clientX-r.left)/r.width*W;
+  var i=Math.round((vx-PL)/Math.max(1,(W-PL-PR))*(geo.arr.length-1));
+  i=Math.max(0,Math.min(geo.arr.length-1,i));
+  var p=geo.arr[i];
+  tip.style.display='block';
+  tip.textContent=p[0]+'  '+p[1].toFixed(2)+' 元/克';
+  tip.style.left=Math.min(ev.clientX-r.left+12,r.width-130)+'px';
+  tip.style.top='4px';
+});
+svg.addEventListener('mouseleave',function(){tip.style.display='none';});
+document.getElementById('gtabs').addEventListener('click',function(ev){
+  var b=ev.target.closest?ev.target.closest('button'):null;
+  if(!b||!b.getAttribute('data-n')) return;
+  var bs=this.querySelectorAll('button');
+  for(var i=0;i<bs.length;i++) bs[i].classList.remove('on');
+  b.classList.add('on');
+  cur=parseInt(b.getAttribute('data-n'),10);
+  draw(cur);
+});
+var rt=null;
+window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){draw(cur);},150);});
+draw(cur);
+})();
+"""
+
+
+def load_gold():
+    try:
+        with open(GOLD, encoding="utf-8") as f:
+            d = json.load(f)
+        if d.get("series"):
+            return d
+    except Exception:
+        pass
+    return None
+
+
+def gold_card(g):
+    if not g or not g.get("series"):
+        return ""
+    payload = json.dumps({"s": g["series"], "u": g.get("updated", "")},
+                         ensure_ascii=False, separators=(",", ":"))
+    rows = ""
+    for k in (3, 2, 1):
+        rows += ('<span style="display:flex;gap:2px">'
+                 + '<i style="width:19px"></i>' * k + "</span>")
+    js = GOLD_JS.replace("PAYLOAD", payload)
+    return (
+        '<div class="card" id="goldzone">'
+        '<div class="ghead"><h2 class="gtitle">黄金专区</h2>'
+        '<div class="bricks" aria-hidden="true">' + rows + "</div></div>"
+        '<div class="sub" style="margin:2px 0 6px">上海金 Au9999 · 单位 元/克 · 更新 '
+        + str(g.get("updated", "")) + "</div>"
+        '<div class="gstat"><span>区间最高<b id="ghi">—</b></span>'
+        '<span>区间最低<b id="glo">—</b></span>'
+        '<span>区间涨跌<b id="gchg">—</b></span></div>'
+        '<div class="gwrap"><svg id="gchart" height="210" style="color:var(--fg)"></svg>'
+        '<div class="gtip" id="gtip"></div></div>'
+        '<div class="gtabs" id="gtabs">'
+        '<button data-n="21" class="on">近1月</button>'
+        '<button data-n="63">近3月</button>'
+        '<button data-n="126">近6月</button>'
+        '<button data-n="250">近1年</button></div>'
+        '<div class="gtext" id="gtext">' + (g.get("text") or "") + "</div>"
+        "<script>" + js + "</script></div>")
+
+
 def load_am(day):
     p = os.path.join(HIST, day.replace("-", "") + "_am.json")
     if not os.path.exists(p):
@@ -765,24 +899,10 @@ def main():
         head = head.replace('<div class="chips">',
                             f'<div class="note">{rep["notice"]}</div><div class="chips">', 1)
 
-    # ---- 近 10 个交易日：基金净值 ----
-    fh = "".join(f"<th>{n}</th>" for _, n in FUNDS)
-    trs = []
-    for d in days:
-        fc = []
-        for code, _ in FUNDS:
-            nav = ((d.get("funds") or {}).get(code) or {}).get("nav")
-            fc.append(f"<td>{nav:.4f}</td>" if nav else '<td class="flat">—</td>')
-        trs.append(f'<tr><td>{d["date"]}</td>' + "".join(fc) + "</tr>")
-
     am = load_am(latest["date"])
     amh = am_block(am["report"], latest["date"], am.get("ts", "")) if am else ""
-    body = head + amh + picks_block(rep) + report_block(rep, latest["date"]) + f"""
-<div class="card"><h2>近10个交易日：基金净值</h2>
-<div class="scroll"><table>
-<tr><th>日期</th>{fh}</tr>
-{''.join(trs)}</table></div>
-<div class="tip">只保留最近 10 个交易日的基金净值</div></div>"""
+    body = (head + amh + picks_block(rep) + report_block(rep, latest["date"])
+            + gold_card(load_gold()))
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("A股板块雷达", body, generated))
     with open(os.path.join(OUT, ".nojekyll"), "w", encoding="utf-8") as f:
