@@ -41,6 +41,7 @@ jobs:
             echo "北京时间 ${H} 点 -> 全天收盘"
             python daily.py --close
           fi
+          python gold.py || echo "gold fetch failed, keep last"
           python site_gen.py
 
       - name: 提交更新
