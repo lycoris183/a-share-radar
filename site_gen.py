@@ -638,7 +638,9 @@ def picks_block(rep):
             f'<div class="pki"><div class="pkn">{p.get("tag") or p["name"]}'
             f'<span class="pkc">{p["code"]}</span>'
             f'<span class="pkt">{p.get("sector") or "净值趋势"}</span></div>'
-            f'<div class="pkr">{p["reason"]}</div></div>')
+            f'<div class="pkr">{p["reason"]}</div>'
+            f'<div class="pkr" style="color:var(--sub);font-size:12px">前瞻：'
+            f'{p.get("event") or "暂无已确认的会议/发布会，留意政策窗口"}</div></div>')
     return ('<div class="card"><h2>每日推荐</h2>'
             '<div class="sub" style="margin:-6px 0 10px">'
             '按板块趋势与资金面选的 3 只，仅作观察名单，非投资建议</div>'
@@ -655,7 +657,6 @@ def report_block(rep, day):
     for x in rows:
         rt.append(
             f'<tr><td>{x["name"]}</td>'
-            f'<td class="{cls(x["today"])}">{pct(x["today"])}</td>'
             f'<td class="{cls(x["d5"])}">{pct(x["d5"])}</td>'
             f'<td class="{cls(x["d20"])}">{pct(x["d20"])}</td>'
             f'<td class="{cls(x["main5"])}">{x["main5"]/1e4:+.0f}亿</td>'
@@ -676,7 +677,7 @@ def report_block(rep, day):
 <h2>板块信号</h2>
 <div class="sub" style="margin-bottom:8px">今日信号：{head}</div>
 <div class="scroll"><table>
-<tr><th>板块</th><th>今日</th><th>5日</th><th>20日</th><th>主力5日</th><th>信号</th></tr>
+<tr><th>板块</th><th>5日</th><th>20日</th><th>主力5日</th><th>信号</th></tr>
 {''.join(rt)}</table></div>
 </div>
 <div class="card">
@@ -711,7 +712,6 @@ def am_block(rep, day, ts=""):
     for x in rows:
         rt.append(
             f'<tr><td>{x["name"]}</td>'
-            f'<td class="{cls(x["today"])}">{pct(x["today"])}</td>'
             f'<td class="{cls(x["d5"])}">{pct(x["d5"])}</td>'
             f'<td class="{cls(x["d20"])}">{pct(x["d20"])}</td>'
             f'<td class="{cls(x["main5"])}">{x["main5"]/1e4:+.0f}亿</td>'
@@ -722,7 +722,7 @@ def am_block(rep, day, ts=""):
 <h2>上午收盘（11:30）· {day}</h2>
 <div class="sub" style="margin:-4px 0 8px">半日数据，仅供盘中参考；全天信号见下方“板块信号”{t}</div>
 <div class="scroll"><table>
-<tr><th>板块</th><th>今日</th><th>5日</th><th>20日</th><th>主力5日</th><th>信号</th></tr>
+<tr><th>板块</th><th>5日</th><th>20日</th><th>主力5日</th><th>信号</th></tr>
 {''.join(rt)}</table></div>
 </div>"""
 
@@ -765,31 +765,24 @@ def main():
         head = head.replace('<div class="chips">',
                             f'<div class="note">{rep["notice"]}</div><div class="chips">', 1)
 
-    # ---- 近 10 个交易日对比 ----
-    th = "".join(f"<th>{n}</th>" for _, n in KEYS)
+    # ---- 近 10 个交易日：基金净值 ----
     fh = "".join(f"<th>{n}</th>" for _, n in FUNDS)
     trs = []
     for d in days:
-        s = d.get("sectors") or {}
-        cells = []
-        for code, _ in KEYS:
-            v = (s.get(code) or {}).get("today")
-            cells.append(f'<td class="{cls(v)}">{pct(v)}</td>' if v is not None
-                         else '<td class="flat">—</td>')
         fc = []
         for code, _ in FUNDS:
             nav = ((d.get("funds") or {}).get(code) or {}).get("nav")
             fc.append(f"<td>{nav:.4f}</td>" if nav else '<td class="flat">—</td>')
-        trs.append(f'<tr><td>{d["date"]}</td>' + "".join(cells) + "".join(fc) + "</tr>")
+        trs.append(f'<tr><td>{d["date"]}</td>' + "".join(fc) + "</tr>")
 
     am = load_am(latest["date"])
     amh = am_block(am["report"], latest["date"], am.get("ts", "")) if am else ""
     body = head + amh + picks_block(rep) + report_block(rep, latest["date"]) + f"""
-<div class="card"><h2>近10个交易日：板块日涨幅 / 基金净值</h2>
+<div class="card"><h2>近10个交易日：基金净值</h2>
 <div class="scroll"><table>
-<tr><th>日期</th>{th}{fh}</tr>
+<tr><th>日期</th>{fh}</tr>
 {''.join(trs)}</table></div>
-<div class="tip">红色=涨，绿色=跌 · 只保留最近 10 个交易日</div></div>"""
+<div class="tip">只保留最近 10 个交易日的基金净值</div></div>"""
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("A股板块雷达", body, generated))
     with open(os.path.join(OUT, ".nojekyll"), "w", encoding="utf-8") as f:
