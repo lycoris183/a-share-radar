@@ -3,6 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#f2f4f7">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>A股板块 2026-11-27</title><style>
 *{box-sizing:border-box;-webkit-text-size-adjust:100%}
 :root{
@@ -61,6 +63,25 @@ border-radius:4px;font-size:12.5px;color:var(--notefg);margin-bottom:10px}
 color:#fff;padding:9px 14px;border-radius:20px;font-size:13px;opacity:0;
 transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.gtitle{font-weight:800;font-style:italic;color:#e3b341;letter-spacing:.5px}
+.ghead{display:flex;align-items:center;gap:10px}
+.bricks{display:flex;flex-direction:column;gap:2px;margin-left:auto;align-items:center}
+.bricks span{display:flex;gap:2px}
+.bricks i{display:block;height:7px;border-radius:2px;
+background:linear-gradient(180deg,#ffe28a,#d7a22a);box-shadow:0 1px 0 #0004}
+.gstat{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:4px 0 4px}
+.gstat b{color:#e3b341;font-size:15px;margin-left:3px}
+.gwrap{position:relative}
+#gchart{width:100%;height:210px;display:block}
+.gtip{position:absolute;pointer-events:none;background:#000d;color:#fff;font-size:11.5px;
+padding:3px 7px;border-radius:5px;white-space:nowrap;display:none;z-index:3}
+.gtabs{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.gtabs button{background:var(--thead);color:var(--fg);border:0;border-radius:14px;
+padding:5px 12px;font-size:12.5px;cursor:pointer}
+.gtabs button.on{background:#e3b341;color:#151515;font-weight:700}
+.gtext{font-size:13px;line-height:1.65;color:var(--muted);margin-top:10px;
+border-top:1px solid #ffffff14;padding-top:9px}
+.gtext b{color:#e3b341}
 @media (max-width:600px){
   .wrap{padding:0 8px 8px}
   .card{padding:10px;border-radius:8px;margin:9px 0}
@@ -129,8 +150,8 @@ background:rgba(47,127,224,.12);color:#2f7fe0}
 <h2>板块信号</h2>
 <div class="sub" style="margin-bottom:8px">今日信号：加仓 7 个、减仓 0 个</div>
 <div class="scroll"><table>
-<tr><th>板块</th><th>今日</th><th>5日</th><th>20日</th><th>主力5日</th><th>信号</th></tr>
-<tr><td>人形机器人</td><td class="up">+9.93%</td><td class="up">+9.78%</td><td class="down">-2.84%</td><td class="up">+222亿</td><td class="act a-add">加仓</td></tr><tr><td>减速器</td><td class="up">+8.86%</td><td class="up">+10.09%</td><td class="down">-3.62%</td><td class="up">+41亿</td><td class="act a-add">加仓</td></tr><tr><td>物理AI</td><td class="up">+11.30%</td><td class="up">+15.00%</td><td class="up">+2.18%</td><td class="up">+2亿</td><td class="act a-hold">持有</td></tr><tr><td>计算机</td><td class="up">+10.10%</td><td class="up">+7.27%</td><td class="up">+2.41%</td><td class="up">+61亿</td><td class="act a-add">加仓</td></tr><tr><td>半导体产业</td><td class="up">+12.24%</td><td class="up">+8.52%</td><td class="up">+2.53%</td><td class="up">+117亿</td><td class="act a-add">加仓</td></tr><tr><td>人工智能</td><td class="up">+8.66%</td><td class="up">+7.36%</td><td class="down">-1.61%</td><td class="up">+210亿</td><td class="act a-add">加仓</td></tr><tr><td>石油石化</td><td class="up">+0.36%</td><td class="down">-1.87%</td><td class="down">-8.35%</td><td class="up">+2亿</td><td class="act a-watch">观察</td></tr><tr><td>机械设备</td><td class="up">+8.63%</td><td class="up">+8.31%</td><td class="down">-2.65%</td><td class="up">+73亿</td><td class="act a-add">加仓</td></tr><tr><td>非银金融</td><td class="up">+4.61%</td><td class="up">+1.29%</td><td class="up">+3.91%</td><td class="up">+4亿</td><td class="act a-add">加仓</td></tr></table></div>
+<tr><th>板块</th><th>5日</th><th>20日</th><th>主力5日</th><th>信号</th></tr>
+<tr><td>人形机器人</td><td class="up">+9.78%</td><td class="down">-2.84%</td><td class="up">+222亿</td><td class="act a-add">加仓</td></tr><tr><td>减速器</td><td class="up">+10.09%</td><td class="down">-3.62%</td><td class="up">+41亿</td><td class="act a-add">加仓</td></tr><tr><td>物理AI</td><td class="up">+15.00%</td><td class="up">+2.18%</td><td class="up">+2亿</td><td class="act a-hold">持有</td></tr><tr><td>计算机</td><td class="up">+7.27%</td><td class="up">+2.41%</td><td class="up">+61亿</td><td class="act a-add">加仓</td></tr><tr><td>半导体产业</td><td class="up">+8.52%</td><td class="up">+2.53%</td><td class="up">+117亿</td><td class="act a-add">加仓</td></tr><tr><td>人工智能</td><td class="up">+7.36%</td><td class="down">-1.61%</td><td class="up">+210亿</td><td class="act a-add">加仓</td></tr><tr><td>石油石化</td><td class="down">-1.87%</td><td class="down">-8.35%</td><td class="up">+2亿</td><td class="act a-watch">观察</td></tr><tr><td>机械设备</td><td class="up">+8.31%</td><td class="down">-2.65%</td><td class="up">+73亿</td><td class="act a-add">加仓</td></tr><tr><td>非银金融</td><td class="up">+1.29%</td><td class="up">+3.91%</td><td class="up">+4亿</td><td class="act a-add">加仓</td></tr></table></div>
 </div>
 <div class="card">
 <div class="fh"><h2>持仓基金与操作</h2>
@@ -144,7 +165,7 @@ background:rgba(47,127,224,.12);color:#2f7fe0}
 <tr class="frow" data-code="010365" data-name="港股银行"><td>港股银行<br><span class="sub">010365</span></td><td>2.0595</td><td class="down">-1.53%</td><td class="down">-1.97%</td><td class="down">-3.60%</td><td class="act a-cut">减仓</td><td class="adv" style="min-width:210px">20日-3.6% 持续流出 → 减1/3锁定利润，留底仓，反弹至5日线再评估</td></tr><tr class="frow" data-code="023145" data-name="油气资源"><td>油气资源<br><span class="sub">023145</span></td><td>1.2635</td><td class="up">+1.40%</td><td class="up">+0.51%</td><td class="down">-9.35%</td><td class="act a-watch">观察</td><td class="adv" style="min-width:210px">20日-9.3%｜主力5日+2亿 → 资金未共振，本期定投跳过，待5日转正+资金回补</td></tr><tr class="frow" data-code="020973" data-name="机器人"><td>机器人<br><span class="sub">020973</span></td><td>1.2079</td><td class="up">+9.26%</td><td class="up">+10.27%</td><td class="down">-0.67%</td><td class="act a-add">加仓</td><td class="adv" style="min-width:210px">动能强但日涨9.3%偏急｜主力5日+222亿 → 分2笔买，首笔半仓，回踩5日线不破再补</td></tr><tr class="frow" data-code="001630" data-name="计算机"><td>计算机<br><span class="sub">001630</span></td><td>0.6548</td><td class="up">+9.24%</td><td class="up">+5.68%</td><td class="up">+1.80%</td><td class="act a-add">加仓</td><td class="adv" style="min-width:210px">动能强但日涨9.2%偏急｜主力5日+61亿 → 分2笔买，首笔半仓，回踩5日线不破再补</td></tr><tr class="frow" data-code="007301" data-name="半导体"><td>半导体<br><span class="sub">007301</span></td><td>3.1056</td><td class="up">+14.42%</td><td class="up">+7.54%</td><td class="up">+11.15%</td><td class="act a-add">加仓</td><td class="adv" style="min-width:210px">动能强但日涨14.4%偏急｜主力5日+117亿 → 分2笔买，首笔半仓，回踩5日线不破再补</td></tr></tbody></table></div>
 <div class="tip">左右滑动可看完整表格 · 长按/右键任意基金行可删除 · 上方搜索框可添加</div>
 </div><div class="card"><a href="../index.html">← 返回最新</a></div>
-<div class="card"><div class="foot">由脚本自动生成 · 2026-12-04 18:19 ·
+<div class="card"><div class="foot">由脚本自动生成 · 2026-12-07 09:30 ·
 数据：腾讯行情 / 天天基金 · 仅供参考，不构成投资建议</div></div>
 </div><div class="toast" id="toast"></div><script>
 (function(){
@@ -188,7 +209,7 @@ background:rgba(47,127,224,.12);color:#2f7fe0}
         var m=html.match(/最新交易日\s*(\d{4}-\d{2}-\d{2})/);
         var nd=m?m[1]:'';
         if(nd && nd!==curDate()){ say('发现新数据 '+nd+'，正在刷新…');
-          setTimeout(function(){location.reload();},600); return; }
+          setTimeout(function(){location.replace(location.pathname+'?t='+Date.now());},600); return; }
         if(manual) say('已是最新数据（'+ (nd||'—') +'）');
       })
       .catch(function(){ if(manual) say('刷新失败，请检查网络'); })
