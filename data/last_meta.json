@@ -1,8 +1,8 @@
 {
- "date": "2026-12-18",
- "ts": "2026-12-18T23:56:16+08:00",
- "stale": true,
- "weekday": 5,
- "trading_day": false,
+ "date": "2026-12-21",
+ "ts": "2026-12-21T16:45:27+08:00",
+ "stale": false,
+ "weekday": 1,
+ "trading_day": true,
  "send_after": "16:10"
 }
